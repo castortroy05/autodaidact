@@ -2,16 +2,22 @@ from transformers import AutoModel, AutoTokenizer
 import torch
 
 class HuggingFaceWrapper:
-    def __init__(self, model_name):
+    def __init__(self, model_name, model_class=None):
         """
         Initializes the model and tokenizer based on the specified model name.
-        
+
         Parameters:
             model_name (str): The name of the model to load. This can be any model from
                               Hugging Face's model hub.
+            model_class (class, optional): Specific model class to use (e.g.,
+                                          DistilBertForSequenceClassification,
+                                          AutoModelForSeq2SeqLM). If None, uses AutoModel.
         """
         self.tokenizer = AutoTokenizer.from_pretrained(model_name)
-        self.model = AutoModel.from_pretrained(model_name)
+        if model_class is not None:
+            self.model = model_class.from_pretrained(model_name)
+        else:
+            self.model = AutoModel.from_pretrained(model_name)
 
     def encode(self, texts, max_length=512, padding=True, truncation=True, return_tensors="pt"):
         """
