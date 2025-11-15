@@ -81,6 +81,15 @@ AutoDAIdact is a cutting-edge autodidactic artificial intelligence system that i
 - Skill library for reusable policy components
 - Knowledge distillation
 
+### 🌐 Web Interface
+
+- **Modern Dashboard**: Beautiful, responsive UI built with Bootstrap 5
+- **Real-time Training**: Live charts showing training progress with Chart.js
+- **Interactive Demos**: One-click execution of all major features
+- **Performance Metrics**: Real-time display of episode rewards and moving averages
+- **REST API**: Full API for programmatic access to all features
+- **Event Streaming**: Server-Sent Events (SSE) for live training updates
+
 ---
 
 ## 🚀 Quick Start
@@ -102,11 +111,28 @@ pip install -e .
 
 ### Run the Interactive Demo
 
+**Option 1: Command Line Interface**
+
 ```bash
 python main_v2.py
 ```
 
 This launches an interactive menu with 18+ demos covering all features!
+
+**Option 2: Web Interface** ✨
+
+```bash
+python web_app.py
+```
+
+Then open your browser to **http://localhost:5000**
+
+The web interface provides:
+- 🎨 Beautiful dashboard with real-time visualizations
+- 📊 Live training progress with Chart.js graphs
+- 🎮 Interactive demos with one-click execution
+- 📈 Real-time performance metrics
+- 💻 Modern, responsive Bootstrap UI
 
 ### Train Your First Agent
 
